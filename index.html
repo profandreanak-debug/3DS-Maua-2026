@@ -38,9 +38,7 @@
         .container {
             max-width: 1200px;
             margin: 0 auto;
-            display: grid;
-            grid-template-columns: 350px 1fr;
-            gap: 2rem;
+            
         }
 
         @media (max-width: 768px) {
@@ -108,7 +106,7 @@
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
             gap: 1.5rem;
-            align-content: start;
+            align-items: stretch;
         }
 
         .card {
@@ -136,6 +134,7 @@
             object-fit: cover;
             margin-bottom: 1rem;
             border: 3px solid #e5e7eb;
+            background-color: #e0e7ff;
         }
 
         .card h3 {
@@ -201,6 +200,48 @@
                     Continuarei a carreira na área de Sistemas da Informação, em busca de mais experiências profissionais.</p>
                 <a href="alunos/leticia-morato/index.html" target="_blank" class="profile-link">Visitar Página</a>
             </div>
+            <div class="card">
+                <!--img src="alunos/guilherme-henrique/imagens/foto.png" alt="Foto de Letícia" class="card-img" -->
+                <h3>Guilherme Henrique</h3>
+                <div class="course">MTec-Desenvolvimento de Sistemas</div>
+                <p class="bio">Página de fã dedicada ao Snorlax (#143)</p>
+                <a href="alunos/guilherme-henrique/index.html" target="_blank" class="profile-link">Visitar Página</a>
+            </div>
+            <div class="card">
+                <!--img src="alunos/guilherme-henrique/imagens/foto.png" alt="Foto de Letícia" class="card-img" -->
+                <h3>Victor Kiyoshi</h3>
+                <div class="course">MTec-Desenvolvimento de Sistemas</div>
+                <p class="bio">Desenvolvedor(a) & Criador(a) de Soluções Digitais. Focado(a) em construir experiências limpas, funcionais e eficientes.</p>
+                <a href="alunos/victor-kiyoshi/index.html" target="_blank" class="profile-link">Visitar Página</a>
+            </div>
+            <div class="card">
+                <img src="alunos/thaisa-silva/imagens/gatotsbs.jpg" alt="Foto" class="card-img">
+                <h3>Thaísa Silva</h3>
+                <div class="course">MTec-Desenvolvimento de Sistemas</div>
+                <p class="bio">Estudante do Ensino Médio Integrado ao Técnico em Desenvolvimento na ETEC de Mauá. Movida pela tecnologia e inovação, faço parte da equipe de TCC da L.I.R.A. (Lixeira Inteligente de Reciclagem Autônoma), desenvolvendo projetos voltados para o impacto ambiental.</p>
+                <a href="alunos/thaisa-silva/index.html" target="_blank" class="profile-link">Visitar Página</a>
+            </div>
+            <div class="card">
+                <img src="alunos/guilherme-nicolete/foto.png" alt="Foto" class="card-img">
+                <h3>Guilherme Nicolete</h3>
+                <div class="course">MTec-Desenvolvimento de Sistemas</div>
+                <p class="bio">Sou estudante da Etec, cursando técnico em Desenvolvimento de Sistemas. Curto rock, principalmente Linkin Park, e levo isso para os meus projetos. </p>
+                <a href="alunos/guilherme-nicolete/index.html" target="_blank" class="profile-link">Visitar Página</a>
+            </div>
+            <div class="card">
+                <img src="alunos/Kimberlyn-silva/assets/images.jpg" alt="Foto" class="card-img">
+                <h3>Kymberlyn Silva</h3>
+                <div class="course">MTec-Desenvolvimento de Sistemas</div>
+                <p class="bio">Engenheira focada em extrair performance onde cada detalhe importa. Minha abordagem conecta aerodinâmica, dinâmica veicular e análise de dados para traduzir comportamento de pista em decisões de engenharia.</p>
+                <a href="alunos/Kimberlyn-silva/index.html" target="_blank" class="profile-link">Visitar Página</a>
+            </div>
+            <div class="card">
+                <img src="alunos/felipe-drudi/felipe.webp" alt="Foto" class="card-img">
+                <h3>Felipe Drudi</h3>
+                <div class="course">MTec-Desenvolvimento de Sistemas</div>
+                <p class="bio">Sou estudante da Etec de Mauá, cursando técnico em Desenvolvimento de Sistemas. </p>
+                <a href="alunos/felipe-drudi/index.html" target="_blank" class="profile-link">Visitar Página</a>
+            </div>
         </main>
     </div>
 
@@ -239,6 +280,30 @@
             newCard.innerHTML = cardHTML;
             grid.insertBefore(newCard, grid.firstChild);
             form.reset();
+        });
+    </script>
+    <script>
+        document.querySelectorAll('.card').forEach(card => {
+            const nome = card.querySelector('h3').innerText.trim();
+            // Gera a URL com as iniciais do aluno nas cores do seu tema (#4f46e5)
+            const avatarUrl = `https://ui-avatars.com{encodeURIComponent(nome)}&background=e0e7ff&color=4f46e5&size=128&bold=true`;
+            
+            let img = card.querySelector('img.card-img');
+
+            if (!img) {
+                // Se não existir tag <img> (está comentada ou ausente), cria uma nova no topo do card
+                img = document.createElement('img');
+                img.className = 'card-img';
+                img.alt = `Avatar de ${nome}`;
+                img.src = avatarUrl;
+                card.prepend(img);
+            } else {
+                // Se a tag <img> existir, mas a foto não for encontrada na pasta, troca pelo avatar
+                img.onerror = function() {
+                    this.onerror = null;
+                    this.src = avatarUrl;
+                };
+            }
         });
     </script>
 </body>
