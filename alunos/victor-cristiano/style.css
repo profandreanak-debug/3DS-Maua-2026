@@ -1,0 +1,195 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --fundo: linear-gradient(150deg, #0f3d33, #1f6b57);
+  --painel: #f7f1e6;
+  --floresta: #14513f;
+  --pessego: #f6b99a;
+  --salvia: #cfe0c8;
+  --areia: #ebe0cb;
+  --texto: #14241f;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: var(--texto);
+  background: var(--fundo);
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.painel {
+  width: 100%;
+  max-width: 1100px;
+  background: var(--painel);
+  border-radius: 28px;
+  padding: 16px;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-areas:
+    "topo     topo     topo"
+    "titulo   titulo   foto"
+    "projetos projetos sobre"
+    "redes    contato  contato";
+}
+
+.topo {
+  grid-area: topo;
+  background: var(--salvia);
+  border-radius: 18px;
+  padding: 20px 26px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.nome {
+  font-size: 1.1rem;
+}
+.chip {
+  font-size: 0.85rem;
+  background: var(--painel);
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+.bloco {
+  border-radius: 18px;
+  padding: 28px;
+}
+h2 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.titulo {
+  grid-area: titulo;
+  background: var(--floresta);
+  color: var(--painel);
+  display: flex;
+  align-items: center;
+}
+.titulo h1 {
+  font-size: clamp(1.9rem, 4.4vw, 3rem);
+  line-height: 1.15;
+  font-weight: 300;
+}
+.titulo em {
+  font-style: italic;
+}
+.titulo strong {
+  font-weight: 800;
+  color: var(--pessego);
+}
+
+.foto {
+  grid-area: foto;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--pessego);
+  min-height: 300px;
+}
+.foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.projetos {
+  grid-area: projetos;
+  background: var(--salvia);
+}
+.lista {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.projeto {
+  display: grid;
+  gap: 10px;
+  font-weight: 600;
+}
+.projeto img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 12px;
+  background: #b5cdab;
+  display: block;
+}
+.projeto span {
+  display: flex;
+  justify-content: space-between;
+}
+
+.sobre {
+  grid-area: sobre;
+  background: var(--areia);
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+.contato {
+  grid-area: contato;
+  background: var(--pessego);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 36px;
+}
+.contato strong {
+  font-size: 1.9rem;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+}
+
+.redes {
+  grid-area: redes;
+  background: var(--areia);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  font-weight: 600;
+}
+
+a:hover,
+a:focus-visible {
+  opacity: 0.75;
+}
+a:focus-visible {
+  outline: 2px solid var(--texto);
+  outline-offset: 3px;
+}
+
+@media (max-width: 820px) {
+  .painel {
+    grid-template-columns: 1fr;
+    grid-template-areas: "topo" "titulo" "foto" "projetos" "sobre" "contato" "redes";
+  }
+  .lista {
+    grid-template-columns: 1fr;
+  }
+  .foto {
+    min-height: 320px;
+  }
+  .redes {
+    gap: 16px;
+    padding: 22px;
+  }
+}
